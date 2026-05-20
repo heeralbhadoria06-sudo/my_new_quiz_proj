@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container text-center mt-5">
+    <div class="card shadow p-5">
+        <h2 class="text-success">Quiz Completed!</h2>
+        <hr>
+        <p class="lead">Quiz: <strong>{{ quiz.title }}</strong></p>
+        <h3 class="display-4">Score: {{ score }} / {{ total_questions }}</h3>
+        <div class="mt-4">
+            <a href="{% url 'home' %}" class="btn btn-primary btn-lg">Return to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="card shadow-sm p-4 mt-4">
+    <h2 class="text-center mb-4">Admin Dashboard</h2>
+    
+    <div class="row text-center mb-4">
+        <div class="col-md-4">
+            <div class="p-3 border rounded bg-light">
+                <h5>Total Users</h5>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded bg-light">
+                <h5>Total Quizzes</h5>
+                <h2>{{ total_quizzes }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded bg-light">
+                <h5>Total Attempts</h5>
+                <h2>{{ total_attempts }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card text-white bg-primary">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Manage Users</h5>
+                    <p>Add, edit, or bulk upload users.</p>
+                    <a href="{% url 'admin_manage_users' %}" class="btn btn-light">Manage Users</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card text-white bg-success">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Manage Quizzes</h5>
+                    <p>Create and edit quizzes/questions.</p>
+                    <a href="/admin/core/quiz/" class="btn btn-light">Go to Quizzes</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4>Top Popular Quizzes</h4>
+    <ul class="list-group">
+        {% for quiz in top_quizzes %}
+            <li class="list-group-item d-flex justify-content-between">
+                {{ quiz.title }}
+                <span class="badge badge-primary">{{ quiz.attempts_count }} attempts</span>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

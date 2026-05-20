@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h2 class="mb-4">My Quiz Attempts</h2>
+    {% if attempts %}
+        <table class="table table-hover">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Quiz</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for attempt in attempts %}
+                <tr>
+                    <td><strong>{{ attempt.quiz.title }}</strong></td>
+                    <td>{{ attempt.score }} / {{ attempt.total }}</td>
+                    <td>
+                        <span class="badge badge-info">
+                            {% widthratio attempt.score attempt.total 100 %}%
+                        </span>
+                    </td>
+                    <td class="text-muted">{{ attempt.completed_at|date:"d M Y, H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-warning">You haven't attempted any quizzes yet.</div>
+        <a href="{% url 'home' %}" class="btn btn-primary">Start a Quiz</a>
+    {% endif %}
+</div>
+{% endblock %}
